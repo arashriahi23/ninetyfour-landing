@@ -1,0 +1,76 @@
+@font-face {
+  font-family: "Roboto Mono";
+  src: url("../assets/fonts/roboto-mono.woff2") format("woff2");
+  font-weight: 100 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+.taste-page {
+  --font-identity: "Roboto Mono", Menlo, monospace;
+  --font-editorial-text: "neue-haas-grotesk-text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-editorial-display: "neue-haas-grotesk-display", var(--font-editorial-text);
+  font-family: var(--font-editorial-text);
+}
+.taste-page :is(h1,h2,h3) { font-family: var(--font-editorial-display); font-weight: 700; letter-spacing: -.035em; }
+.taste-page .taste-statement { font-family: var(--font-editorial-text); font-weight: 400; }
+.taste-page a { font-family: var(--font-identity); font-weight: 500; }
+.taste-page :is(.eyebrow,.taste-serving,.taste-ingredients-label,footer) { font-family: var(--font-identity); font-weight: 400; }
+.taste-page .eyebrow { letter-spacing: .035em; }
+/* Colors sampled directly from the supplied Aged Saffron SVG. */
+.taste-page {
+  --taste-surface: #a58b49;
+  --taste-lines: #e5d6b1;
+  --taste-edge: 5.917875%;
+  --taste-gutter: clamp(14px, 3vw, 48px);
+  --taste-space: clamp(1.5rem, 3vw, 3rem);
+  --taste-chapter-gap: clamp(3.5rem, 7vw, 7rem);
+  background: var(--taste-surface);
+  color: var(--ink);
+}
+.taste-page .taste-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .5rem clamp(1rem, 3vw, 4rem); max-width: 1600px; margin-inline: auto; }
+.taste-header a { display: inline-flex; align-items: center; min-height: 44px; font-size: .75rem; }
+.taste-back { max-width: 1600px; margin-inline: auto; padding: 0 clamp(1rem, 3vw, 4rem) .5rem; font-size: .75rem; }
+.taste-back a { display: inline-flex; min-height: 44px; align-items: center; }
+.taste-page .taste-court { position: relative; isolation: isolate; padding: var(--rug-inset, 3rem) 0; max-width: 1600px; margin-inline: auto; }
+.taste-rug { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.taste-rug svg { display: block; width: 100%; height: 100%; }
+.taste-content { display: flow-root; margin-inline: var(--taste-edge); padding-inline: var(--taste-gutter); }
+.taste-opening-title { margin-bottom: var(--taste-space); }
+.taste-opening-title h1 { font-size: clamp(1.5rem, 5.5vw, 5.5rem); line-height: .96; letter-spacing: -.035em; margin: .5rem 0 0; font-weight: 700; }
+.taste-opening-title .eyebrow { font-size: clamp(.6rem, 1vw, .8rem); }
+.taste-content section + section { margin-top: var(--taste-chapter-gap); }
+.taste-content section > h2 { max-width: 13ch; font-size: clamp(2.5rem, 7vw, 8rem); line-height: .96; letter-spacing: -.035em; margin: 1.25rem 0 var(--taste-space); }
+.taste-content .taste-statement { max-width: 25ch; font-size: clamp(1.35rem, 2.5vw, 2.6rem); line-height: 1.15; letter-spacing: -.02em; text-transform: none; }
+.taste-content p:not(.eyebrow):not(.taste-ingredients-label) { text-transform: none; }
+.taste-content p + p, .taste-intro h2 + p { margin-top: 1.25rem; }
+.taste-content figure { min-width: 0; margin: 0; }
+.taste-intro-copy { display: grid; gap: 1.25rem; margin-top: var(--taste-space); align-items: start; }
+.taste-intro-copy > div { max-width: 60ch; }
+.taste-intro h2 { margin: 0; }
+.taste-media { display: block; width: 100%; height: auto; }
+.taste-lineup { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--taste-chapter-gap) var(--taste-space); margin-top: var(--taste-space); }
+.taste-drink { min-width: 0; }
+.taste-drink h3 { font-size: clamp(1.75rem, 3vw, 3rem); margin: 1.5rem 0 1rem; }
+.taste-drink p { max-width: 40ch; }
+.taste-drink .taste-ingredients-label { font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; }
+.taste-serving { font-size: .875rem; }
+.taste-closing-copy { max-width: 35rem; margin: 0; }
+.taste-closing-copy .text-link { margin-top: 1.5rem; }
+.taste-footer { padding-block: 3rem; font-size: .75rem; letter-spacing: .035em; }
+.taste-content { container-type: inline-size; }
+@container (min-width: 42rem) {
+  .taste-intro-copy { grid-template-columns: 1fr 1fr; gap: var(--taste-space); }
+  .taste-opening + section { margin-top: var(--taste-space); }
+  .taste-lineup { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1rem; }
+  .taste-drink { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 1rem; align-content: start; }
+  .taste-drink h3, .taste-drink p + p { margin: 0; }
+  .taste-drink:nth-child(n + 3) { margin-top: calc(var(--taste-chapter-gap) - 1rem); }
+}
+@media (max-width: 767px) {
+
+  .taste-content section > h2 { font-size: clamp(2.25rem, 11vw, 5rem); }
+}
+@media (max-width: 599px) {
+  .taste-lineup { grid-template-columns: 1fr; gap: 3.5rem; }
+}
